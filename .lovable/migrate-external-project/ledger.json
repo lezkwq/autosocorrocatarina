@@ -1,0 +1,66 @@
+{
+  "source": "published-site",
+  "scope": "Structure reference only; replace all source company content as requested",
+  "capabilities": [
+    {
+      "capability": "code and presentation",
+      "source": "public site inspection",
+      "outcome": "recreate with original company identity",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "contact links and navigation",
+      "source": "WhatsApp, telephone, Google Maps, section navigation",
+      "outcome": "replace with confirmed company contacts",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema, records, auth identities and authorization",
+      "source": "no user-facing data or authentication detected; source code unavailable",
+      "outcome": "not applicable to requested informational site",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "reference business photographs",
+      "outcome": "do not reuse; generate illustrative imagery",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "providers, endpoints, callbacks, webhooks, schedules and secrets",
+      "source": "no production capability detected in public page other than external contact links",
+      "outcome": "no backend requested",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "new unpublished project",
+      "outcome": "publish separately; no change to reference site",
+      "status": "pending",
+      "next_action": "user publishes when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "new site",
+      "outcome": "mobile and desktop navigation, content and contact audit",
+      "status": "verified",
+      "next_action": null
+    }
+  ],
+  "verification_results": {
+    "business_rule_tests": 4,
+    "routing_tests": 1,
+    "mobile": "390x844, no overflow, menu and FAQ passed",
+    "desktop": "1440x1000, no overflow, illustrative image loaded",
+    "contacts": "10 contextual WhatsApp links and 3 exact Maps links checked",
+    "source_business_data": "none found in app source or rendered text",
+    "runtime_errors": 0,
+    "build": "OK",
+    "external_contact_delivery": "link destinations checked; no messages or calls initiated"
+  }
+}

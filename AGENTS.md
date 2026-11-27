@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep confirmed company contacts and contextual WhatsApp messages in a browser-safe shared module so all contact surfaces use the same values.
+- This informational site uses a single scrolling content route and section anchors to preserve the requested reference navigation; no database or account system is required.
+- Store generated illustrative media using asset pointer JSON, and label illustrative photographs rather than suggesting they depict the company's actual staff or fleet.
