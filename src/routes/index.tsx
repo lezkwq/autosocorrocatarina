@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { company, messages, whatsappLink } from "@/lib/company";
 
@@ -97,35 +98,44 @@ function WhatsAppLink({
 }
 
 function Index() {
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setHasScrolled(window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
     <>
       <a href="#conteudo" className="skip-link">
         Ir para o conteúdo
       </a>
 
+      <header className={`site-header${hasScrolled ? " is-scrolled" : ""}`}>
+        <div className="page-container header-inner">
+          <a href="#inicio" aria-label="Auto Elétrica Catarina, início">
+            <Wordmark />
+          </a>
+
+          <nav aria-label="Serviços" className="header-services">
+            <a href="#auto-eletrica">Auto elétrica</a>
+            <a href="#socorro-mecanico">Socorro mecânico</a>
+            <a href="#guincho">Guincho</a>
+          </nav>
+
+          <div className="header-contact">
+            <a className="header-phone" href={company.telephone}>
+              {company.phone}
+            </a>
+            <WhatsAppLink label="WhatsApp" />
+          </div>
+        </div>
+      </header>
+
       <main id="conteudo">
         <section id="inicio" className="hero">
-          <header className="site-header">
-            <div className="page-container header-inner">
-              <a href="#inicio" aria-label="Auto Elétrica Catarina, início">
-                <Wordmark />
-              </a>
-
-              <nav aria-label="Serviços" className="header-services">
-                <a href="#auto-eletrica">Auto elétrica</a>
-                <a href="#socorro-mecanico">Socorro mecânico</a>
-                <a href="#guincho">Guincho</a>
-              </nav>
-
-              <div className="header-contact">
-                <a className="header-phone" href={company.telephone}>
-                  {company.phone}
-                </a>
-                <WhatsAppLink label="WhatsApp" />
-              </div>
-            </div>
-          </header>
-
           <picture className="hero-picture">
             <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" />
             <img
