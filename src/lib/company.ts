@@ -7,10 +7,10 @@ export const company = {
   reviewCount: 1,
 };
 export const messages = {
-  general: "Olá! Encontrei a Auto Elétrica Catarina pelo site e gostaria de informações sobre um atendimento.",
-  electrical: "Olá! Gostaria de informações sobre auto elétrica e de consultar um atendimento.",
-  mechanical: "Olá! Estou precisando de socorro mecânico e gostaria de saber se vocês podem me atender.",
-  towing: "Olá! Preciso de informações sobre um serviço de guincho. Gostaria de consultar o atendimento.",
+  general: "Oi! Encontrei a Auto Elétrica Catarina pelo site e preciso de ajuda com meu carro.",
+  electrical: "Oi! Estou com um problema elétrico no carro. Posso explicar o que aconteceu?",
+  mechanical: "Oi! Estou com um problema no carro e preciso de socorro mecânico. Posso passar minha localização?",
+  towing: "Oi! Preciso de um guincho. Posso informar onde o carro está e para onde preciso levar?",
 };
 export function whatsappLink(message: string = messages.general) {
   return `https://wa.me/5547999524441?text=${encodeURIComponent(message)}`;
