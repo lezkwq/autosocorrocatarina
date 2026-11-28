@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUpRight, BatteryCharging, Check, ChevronDown, Menu, MessageCircle, Phone, Star, Truck, Wrench, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company, messages, whatsappLink } from "@/lib/company";
-import assistance from "@/assets/catarina-assistance.asset.json";
+import assistance from "@/assets/catarina-assistance.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -13,8 +13,6 @@ export const Route = createFileRoute("/")({
     { property: "og:description", content: "Auto Elétrica Catarina, socorro mecânico e guincho. Entre em contato pelo WhatsApp ou telefone para consultar atendimento." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: assistance.url },
-    { name: "twitter:image", content: assistance.url },
   ] }),
   component: Index,
 });
@@ -56,7 +54,7 @@ function Index() {
     </header>
     <main id="conteudo">
       <section id="inicio" className="hero">
-        <img src={assistance.url} alt="Imagem ilustrativa de assistência automotiva, com um veículo e um guincho" className="hero-image" fetchPriority="high" />
+        <img src={assistance} alt="Imagem ilustrativa de assistência automotiva, com um veículo e um guincho" className="hero-image" fetchPriority="high" />
         <div className="hero-shade" />
         <div className="page-container hero-content">
           <div className="eyebrow hero-eyebrow"><span />AUTO ELÉTRICA · SOCORRO MECÂNICO · GUINCHO</div>
