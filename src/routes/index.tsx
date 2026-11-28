@@ -103,29 +103,29 @@ function Index() {
         Ir para o conteúdo
       </a>
 
-      <header className="site-header">
-        <div className="page-container header-inner">
-          <a href="#inicio" aria-label="Auto Elétrica Catarina, início">
-            <Wordmark />
-          </a>
-
-          <nav aria-label="Serviços" className="header-services">
-            <a href="#auto-eletrica">Auto elétrica</a>
-            <a href="#socorro-mecanico">Socorro mecânico</a>
-            <a href="#guincho">Guincho</a>
-          </nav>
-
-          <div className="header-contact">
-            <a className="header-phone" href={company.telephone}>
-              {company.phone}
-            </a>
-            <WhatsAppLink label="WhatsApp" />
-          </div>
-        </div>
-      </header>
-
       <main id="conteudo">
         <section id="inicio" className="hero">
+          <header className="site-header">
+            <div className="page-container header-inner">
+              <a href="#inicio" aria-label="Auto Elétrica Catarina, início">
+                <Wordmark />
+              </a>
+
+              <nav aria-label="Serviços" className="header-services">
+                <a href="#auto-eletrica">Auto elétrica</a>
+                <a href="#socorro-mecanico">Socorro mecânico</a>
+                <a href="#guincho">Guincho</a>
+              </nav>
+
+              <div className="header-contact">
+                <a className="header-phone" href={company.telephone}>
+                  {company.phone}
+                </a>
+                <WhatsAppLink label="WhatsApp" />
+              </div>
+            </div>
+          </header>
+
           <picture className="hero-picture">
             <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" />
             <img
@@ -150,7 +150,6 @@ function Index() {
               </a>
             </div>
           </div>
-          <span className="hero-caption">Imagem ilustrativa</span>
         </section>
 
         <section id="servicos" className="services-section section page-container">
