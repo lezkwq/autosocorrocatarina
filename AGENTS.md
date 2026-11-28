@@ -32,4 +32,4 @@ use the editor.
 ## Website architecture
 - Keep confirmed company contacts and contextual WhatsApp messages in a browser-safe shared module so all contact surfaces use the same values.
 - This informational site uses a single scrolling content route and section anchors to preserve the requested reference navigation; no database or account system is required.
-- Store generated illustrative media using asset pointer JSON, and label illustrative photographs rather than suggesting they depict the company's actual staff or fleet.
+- Keep website photographs as actual PNG or JPG files in the repository rather than asset pointer JSON so GitHub contains the original images; label illustrative photographs rather than suggesting they depict the company's actual staff or fleet.

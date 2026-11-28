@@ -150,6 +150,7 @@ function Index() {
               </a>
             </div>
           </div>
+          <span className="hero-caption">Imagem ilustrativa</span>
         </section>
 
         <section id="servicos" className="services-section section page-container">
