@@ -22,6 +22,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "/catarina-hero-desktop.jpg" },
+      { name: "twitter:image", content: "/catarina-hero-desktop.jpg" },
     ],
   }),
   component: Index,
@@ -188,7 +190,15 @@ function Index() {
 
       <main id="conteudo">
         <section id="inicio" className="hero">
-          <div className="hero-image-placeholder" aria-hidden="true" />
+          <picture className="hero-picture">
+            <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" />
+            <img
+              src="/catarina-hero-desktop.jpg"
+              alt="Atendimento automotivo da Auto Elétrica Catarina."
+              className="hero-image"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="hero-shade" aria-hidden="true" />
 
           <div className="page-container hero-content">
@@ -256,9 +266,12 @@ function Index() {
         <section id="quem-somos" className="owner-section">
           <div className="page-container owner-grid">
             <div className="owner-photo-wrap">
-              <div className="owner-photo-placeholder" aria-hidden="true">
-                <span>Foto do Cunha</span>
-              </div>
+              <img
+                src="/catarina-responsavel.webp"
+                alt="Responsável pela Auto Elétrica Catarina."
+                className="owner-photo"
+                loading="lazy"
+              />
               <div className="owner-photo-caption">
                 <span>POR TRÁS DA CATARINA</span>
                 <strong>Quem faz o atendimento acontecer</strong>
