@@ -12,7 +12,10 @@ export const Route = createFileRoute("/")({
         content:
           "Auto elétrica, socorro mecânico e guincho. Fale com a Auto Elétrica Catarina pelo WhatsApp ou telefone.",
       },
-      { property: "og:title", content: "Auto Elétrica Catarina | Socorro Mecânico e Guincho" },
+      {
+        property: "og:title",
+        content: "Auto Elétrica Catarina | Socorro Mecânico e Guincho",
+      },
       {
         property: "og:description",
         content: "Auto elétrica, socorro mecânico e guincho. Fale direto com a Catarina.",
@@ -63,6 +66,25 @@ function WhatsAppMark({ className = "" }: { className?: string }) {
   );
 }
 
+function ArrowMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path
+        d="M4.25 10h11.5m-5-5 5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Wordmark() {
   return (
     <span className="wordmark">
@@ -86,13 +108,39 @@ function WhatsAppLink({
 }) {
   return (
     <a
-      className={`whatsapp-link ${className}`}
+      className={"whatsapp-link " + className}
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
     >
       <WhatsAppMark />
       <span>{label}</span>
+    </a>
+  );
+}
+
+function ArrowPill({
+  href,
+  label,
+  className = "",
+}: {
+  href: string;
+  label: string;
+  className?: string;
+}) {
+  const isExternal = href.startsWith("https://");
+
+  return (
+    <a
+      className={"arrow-pill " + className}
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+    >
+      <span>{label}</span>
+      <span className="arrow-pill-icon">
+        <ArrowMark />
+      </span>
     </a>
   );
 }
@@ -113,24 +161,24 @@ function Index() {
         Ir para o conteúdo
       </a>
 
-      <header className={`site-header${hasScrolled ? " is-scrolled" : ""}`}>
+      <header className={"site-header" + (hasScrolled ? " is-scrolled" : "")}>
         <div className="page-container header-inner">
           <a href="#inicio" aria-label="Auto Elétrica Catarina, início">
             <Wordmark />
           </a>
 
-          <nav aria-label="Serviços" className="header-services">
-            <a href="#auto-eletrica">Auto elétrica</a>
-            <a href="#socorro-mecanico">Socorro mecânico</a>
-            <a href="#guincho">Guincho</a>
+          <nav aria-label="Menu principal" className="header-nav">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
           </nav>
 
-          <div className="header-contact">
-            <a className="header-phone" href={company.telephone}>
-              {company.phone}
-            </a>
-            <WhatsAppLink label="WhatsApp" />
-          </div>
+          <ArrowPill
+            className="header-action"
+            href={whatsappLink(messages.general)}
+            label="Pedir atendimento"
+          />
         </div>
       </header>
 
@@ -146,18 +194,91 @@ function Index() {
             />
           </picture>
           <div className="hero-shade" aria-hidden="true" />
+
           <div className="page-container hero-content">
-            <p className="hero-services">AUTO ELÉTRICA <span>·</span> SOCORRO MECÂNICO <span>·</span> GUINCHO</p>
-            <h1>Deu problema<br />no carro?</h1>
-            <p className="hero-copy">
-              Chame a Catarina. Conte o que aconteceu e onde você está para conversar sobre o atendimento.
+            <div className="hero-copy-block">
+              <p className="hero-services">
+                AUTO ELÉTRICA <span>·</span> SOCORRO MECÂNICO <span>·</span> GUINCHO
+              </p>
+              <h1>
+                Seu carro merece
+                <br />a atenção que precisa.
+              </h1>
+              <p className="hero-copy">
+                Auto elétrica, socorro mecânico e guincho. Conte o que aconteceu e fale com a Catarina.
+              </p>
+              <div className="hero-actions">
+                <ArrowPill
+                  className="hero-pill hero-pill-light"
+                  href={whatsappLink(messages.general)}
+                  label="Pedir atendimento"
+                />
+                <ArrowPill
+                  className="hero-pill hero-pill-outline"
+                  href="#quem-somos"
+                  label="Conhecer a Catarina"
+                />
+              </div>
+            </div>
+
+            <aside className="hero-proof-card" aria-label="Três frentes de atendimento">
+              <div className="hero-proof-number">03</div>
+              <div className="hero-proof-copy">
+                <strong>3 frentes de atendimento</strong>
+                <span>Auto elétrica · Socorro mecânico · Guincho</span>
+              </div>
+            </aside>
+          </div>
+
+          <a href="#sobre" className="hero-scroll" aria-label="Ver sobre a Catarina">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+              <path
+                d="m5 7.5 5 5 5-5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+        </section>
+
+        <section id="sobre" className="about-intro">
+          <div className="page-container about-grid">
+            <p className="about-label">ABOUT US</p>
+            <h2>Auto elétrica, socorro mecânico e guincho em um só lugar.</h2>
+            <p className="about-copy">
+              A Catarina reúne três frentes de atendimento para ajudar você quando o carro apresenta um problema. Conte o que aconteceu, informe onde está e converse sobre o próximo passo.
             </p>
-            <div className="hero-actions">
-              <WhatsAppLink className="whatsapp-primary" />
-              <a className="call-link" href={company.telephone}>
-                <Phone aria-hidden="true" />
-                <span>Ligar agora</span>
-              </a>
+          </div>
+        </section>
+
+        <section id="quem-somos" className="owner-section">
+          <div className="page-container owner-grid">
+            <div className="owner-photo-wrap">
+              <img
+                src="/catarina-responsavel.webp"
+                alt="Responsável pela Auto Elétrica Catarina na oficina."
+                className="owner-photo"
+                loading="lazy"
+              />
+              <div className="owner-photo-caption">
+                <span>QUEM ESTÁ À FRENTE</span>
+                <strong>Auto Elétrica Catarina</strong>
+              </div>
+            </div>
+
+            <div className="owner-copy">
+              <p className="section-label">QUEM ESTÁ POR TRÁS</p>
+              <h2>Atendimento próximo começa com uma boa conversa.</h2>
+              <p>
+                Cada situação é diferente. Por isso, o primeiro passo é entender o que aconteceu, onde o veículo está e qual tipo de ajuda você precisa. A Catarina conversa com você sobre o atendimento e as condições.
+              </p>
+              <ArrowPill
+                className="owner-action"
+                href={whatsappLink(messages.general)}
+                label="Fale com a Catarina"
+              />
             </div>
           </div>
         </section>
@@ -174,7 +295,10 @@ function Index() {
               <article className="service-item" id={service.id} key={service.id}>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <WhatsAppLink message={service.message} label={`Falar sobre ${service.title.toLowerCase()}`} />
+                <WhatsAppLink
+                  message={service.message}
+                  label={"Falar sobre " + service.title.toLowerCase()}
+                />
               </article>
             ))}
           </div>
@@ -200,7 +324,9 @@ function Index() {
               <p>Explique o que você precisa e consulte o atendimento.</p>
             </div>
             <div className="contact-details">
-              <a className="contact-number" href={company.telephone}>{company.phone}</a>
+              <a className="contact-number" href={company.telephone}>
+                {company.phone}
+              </a>
               <div className="contact-actions">
                 <WhatsAppLink className="whatsapp-primary" />
                 <a className="call-link" href={company.telephone}>
@@ -208,7 +334,12 @@ function Index() {
                   <span>Ligar agora</span>
                 </a>
               </div>
-              <a className="location-link" href={company.maps} target="_blank" rel="noopener noreferrer">
+              <a
+                className="location-link"
+                href={company.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Ver a localização no Google Maps
               </a>
             </div>
