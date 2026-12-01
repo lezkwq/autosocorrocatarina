@@ -244,11 +244,15 @@ function Index() {
         </section>
 
         <section id="sobre" className="about-intro">
+          <span className="about-watermark" aria-hidden="true">REPARO</span>
           <div className="page-container about-grid">
-            <p className="about-label">ABOUT US</p>
-            <h2>Auto elétrica, socorro mecânico e guincho em um só lugar.</h2>
+            <div className="about-meta">
+              <p className="about-label">SOBRE A CATARINA</p>
+              <span>AUTO ELÉTRICA · SOCORRO · GUINCHO</span>
+            </div>
+            <h2>Orgulho em ajudar você a seguir caminho.</h2>
             <p className="about-copy">
-              A Catarina reúne três frentes de atendimento para ajudar você quando o carro apresenta um problema. Conte o que aconteceu, informe onde está e converse sobre o próximo passo.
+              A Catarina reúne atendimento em auto elétrica, socorro mecânico e guincho. Conte o que aconteceu e onde o veículo está para conversar sobre as possibilidades de atendimento.
             </p>
           </div>
         </section>
@@ -263,16 +267,16 @@ function Index() {
                 loading="lazy"
               />
               <div className="owner-photo-caption">
-                <span>QUEM ESTÁ À FRENTE</span>
-                <strong>Auto Elétrica Catarina</strong>
+                <span>POR TRÁS DA CATARINA</span>
+                <strong>Quem faz o atendimento acontecer</strong>
               </div>
             </div>
 
             <div className="owner-copy">
               <p className="section-label">QUEM ESTÁ POR TRÁS</p>
-              <h2>Atendimento próximo começa com uma boa conversa.</h2>
+              <h2>Um rosto por trás do atendimento.</h2>
               <p>
-                Cada situação é diferente. Por isso, o primeiro passo é entender o que aconteceu, onde o veículo está e qual tipo de ajuda você precisa. A Catarina conversa com você sobre o atendimento e as condições.
+                Esta é a pessoa por trás da Catarina. Ao entrar em contato, você pode explicar o que aconteceu, compartilhar a localização do veículo e conversar sobre as possibilidades de atendimento.
               </p>
               <ArrowPill
                 className="owner-action"
