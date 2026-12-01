@@ -4,6 +4,7 @@ export const company = {
   telephone: "tel:+5547999524441",
   address: "R. José Domingos Machado, 11, Cidade Nova, Itajaí, SC, 88308-360",
   maps: "https://www.google.com/maps/search/?api=1&query=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360",
+  mapsEmbed: "https://www.google.com/maps?q=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360&z=17&output=embed",
   rating: 5.0,
   reviewCount: 1,
 };

@@ -14,7 +14,8 @@ describe("Confirmed company contact rules", () => {
     }
   });
   it("preserves the exact supplied Google Maps address", () => {
-    expect(company.maps).toBe("https://www.google.com/maps/search/?api=1&query=Auto+El%C3%A9trica+Catarina+Socorro+Mec%C3%A2nico+e+Guincho");
+    expect(company.maps).toBe("https://www.google.com/maps/search/?api=1&query=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360");
+    expect(company.mapsEmbed).toBe("https://www.google.com/maps?q=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360&z=17&output=embed");
   });
   it("shows only the confirmed rating and review count", () => {
     expect(company.rating).toBe(5.0);

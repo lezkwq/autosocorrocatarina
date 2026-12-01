@@ -356,41 +356,51 @@ function Index() {
 
         <section id="contato" className="contact-section">
           <div className="page-container contact-inner">
-            <div className="contact-heading">
-              <p className="section-label">CONTATO DIRETO</p>
-              <h2>Fale direto comigo.</h2>
-              <p>Me conta o que aconteceu e onde o carro está.</p>
-            </div>
-            <div className="contact-details">
-              <a className="contact-number" href={company.telephone}>
-                {company.phone}
-              </a>
-              <div className="contact-actions">
-                <WhatsAppLink className="whatsapp-primary" />
-                <a className="call-link" href={company.telephone}>
-                  <Phone aria-hidden="true" />
-                  <span>Ligar agora</span>
-                </a>
+            <div className="contact-info">
+              <div className="contact-heading">
+                <p className="section-label">CONTATO DIRETO</p>
+                <h2>Fale direto comigo.</h2>
+                <p>Me conta o que aconteceu e onde o carro está.</p>
               </div>
+              <div className="contact-details">
+                <a className="contact-number" href={company.telephone}>
+                  {company.phone}
+                </a>
+                <div className="contact-actions">
+                  <WhatsAppLink className="whatsapp-primary" />
+                  <a className="call-link" href={company.telephone}>
+                    <Phone aria-hidden="true" />
+                    <span>Ligar agora</span>
+                  </a>
+                </div>
+              </div>
+              <p className="contact-address">
+                <MapPin aria-hidden="true" />
+                <span>{company.address}</span>
+              </p>
             </div>
-            <p className="contact-address">{company.address}</p>
-            <a
-              id="localizacao"
-              className="contact-map"
-              href={company.maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir o endereço da Auto Elétrica Catarina no Google Maps"
-            >
+
+            <div id="localizacao" className="contact-map-wrap">
               <iframe
-                title="Mapa da Auto Elétrica Catarina, Rua José Domingos Machado, Itajaí"
-                src="https://www.google.com/maps?q=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360&z=17&output=embed"
+                className="contact-map"
+                title="Localização da Auto Elétrica Catarina na Rua José Domingos Machado, em Itajaí"
+                src={company.mapsEmbed}
+                width="100%"
+                height="400"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                aria-hidden="true"
               />
-              <span><MapPin aria-hidden="true" />Abrir no Google Maps<ArrowUpRight aria-hidden="true" /></span>
-            </a>
+              <a
+                className="contact-map-link"
+                href={company.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin aria-hidden="true" />
+                <span>Abrir no Google Maps</span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -410,8 +420,8 @@ function Index() {
       <footer className="site-footer">
         <div className="page-container footer-main">
           <div className="footer-column">
-            <h2>Links rápidos</h2>
-            <nav className="footer-nav" aria-label="Links rápidos">
+            <h2>Navegação</h2>
+            <nav className="footer-nav" aria-label="Navegação">
               <a href="#inicio">Início</a>
               <a href="#sobre">Sobre</a>
               <a href="#servicos">Serviços</a>
@@ -445,6 +455,29 @@ function Index() {
                 </span>
               </a>
 
+              <a className="footer-contact-item" href={company.telephone}>
+                <Phone aria-hidden="true" />
+                <span>
+                  <strong>Telefone</strong>
+                  <small>{company.phone}</small>
+                </span>
+              </a>
+
+              <a
+                className="footer-quote-link"
+                href={whatsappLink(messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Pedir atendimento pelo WhatsApp</span>
+                <WhatsAppMark />
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-column footer-location">
+            <h2>Localização</h2>
+            <div className="footer-contact-list">
               <div className="footer-contact-item footer-address">
                 <MapPin aria-hidden="true" />
                 <span>
@@ -462,16 +495,6 @@ function Index() {
                   </a>
                 </span>
               </div>
-
-              <a
-                className="footer-quote-link"
-                href={whatsappLink(messages.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Solicitar orçamento pelo WhatsApp</span>
-                <WhatsAppMark />
-              </a>
             </div>
           </div>
         </div>
