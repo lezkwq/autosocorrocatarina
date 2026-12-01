@@ -143,11 +143,20 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
 
 .hero { position: relative; min-height: clamp(740px, 94svh, 960px); overflow: hidden; isolation: isolate; color: var(--hero-foreground); background: var(--hero); }
 .hero-image-placeholder, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-image-placeholder {
+.hero-picture {
+  position: absolute;
   z-index: -2;
-  background:
-    radial-gradient(circle at 76% 34%, rgba(107, 145, 115, .36), transparent 38%),
-    linear-gradient(125deg, #314639 0%, #1c2b21 48%, #101713 100%);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .hero-shade {
   z-index: -1;
@@ -215,14 +224,13 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
 .owner-section { padding-block: 86px; background: var(--secondary); }
 .owner-grid { display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: clamp(48px, 8vw, 110px); }
 .owner-photo-wrap { position: relative; min-width: 0; overflow: hidden; border-radius: 5px; background: #d9dfd8; }
-.owner-photo-placeholder {
-  display: grid;
+.owner-photo {
+  display: block;
   width: 100%;
   min-height: 500px;
   aspect-ratio: 5 / 4;
-  place-items: center;
-  color: #69766d;
-  background: linear-gradient(145deg, #e3e8e2, #cfd8d0);
+  object-fit: cover;
+  object-position: center;
 }
 .owner-photo-placeholder span, .service-photo-placeholder span, .work-photo-placeholder span {
   padding: 8px 12px;
@@ -352,7 +360,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   .mobile-menu-panel a:last-child { border-bottom: 0; }
 
   .hero { min-height: max(780px, 96svh); }
-  .hero-image { object-position: center center; }
+  .hero-picture img { object-position: center center; }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(8, 13, 10, .58) 0%, rgba(8, 13, 10, .34) 52%, rgba(8, 13, 10, .56) 100%),
@@ -385,7 +393,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   .owner-section { padding-block: 64px; }
   .owner-grid { grid-template-columns: 1fr; gap: 35px; }
   .owner-photo-wrap { border-radius: 4px; }
-  .owner-photo-placeholder { min-height: 320px; }
+  .owner-photo { min-height: 320px; }
   .owner-photo-caption { right: 12px; bottom: 12px; left: 12px; min-height: 62px; padding: 10px 13px; }
   .owner-copy .section-label { margin-bottom: 15px; }
   .owner-copy h2 { max-width: 540px; font-size: clamp(38px, 10vw, 48px); }
