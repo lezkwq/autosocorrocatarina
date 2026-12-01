@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#c6ced7"/><stop offset="1" stop-color="#8795a4"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5c61"/><stop offset="1" stop-color="#c90018"/></linearGradient>
+  </defs>
+  <g transform="translate(70 178)">
+    <rect x="0" y="0" width="250" height="250" rx="52" fill="#071522" stroke="url(#red)" stroke-width="8"/>
+    <path d="M177 39a78 78 0 1 0 16 106" fill="none" stroke="#738394" stroke-width="10" stroke-linecap="round"/>
+    <path d="m145 37-72 89h48l-16 70 87-104h-50z" fill="url(#red)" stroke="#ff8585" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M35 137c0-35 28-63 63-63h17l-19 24h-9c-22 0-39 17-39 39s17 39 39 39h28l-19 24H98c-35 0-63-28-63-63z" fill="url(#steel)"/>
+    <path d="M151 76h47l-20 24h-44z" fill="url(#steel)"/>
+  </g>
+  <g transform="translate(390 225)">
+    <text x="0" y="0" fill="#c5ced8" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" letter-spacing="11">AUTO ELÉTRICA</text>
+    <text x="-5" y="130" fill="url(#steel)" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-4">CATARINA</text>
+    <path d="M0 165H720" stroke="url(#red)" stroke-width="8" stroke-linecap="round"/>
+    <text x="2" y="215" fill="#9aa8b7" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="7">SOCORRO MECÂNICO  ·  GUINCHO</text>
+  </g>
+  <path d="M390 472h720" stroke="#1b2b3a" stroke-width="2"/>
+  <text x="390" y="525" fill="#738394" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="3">ATENDIMENTO AUTOMOTIVO</text>
+</svg>

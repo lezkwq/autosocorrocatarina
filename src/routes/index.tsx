@@ -5,6 +5,7 @@ import { company, messages, whatsappLink } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     meta: [
       { title: "Auto Elétrica Catarina | Socorro Mecânico e Guincho" },
       {
@@ -22,8 +23,10 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "/catarina-hero-desktop.jpg" },
-      { name: "twitter:image", content: "/catarina-hero-desktop.jpg" },
+      { property: "og:image", content: "https://catarinasocorro.com.br/catarina-og.svg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://catarinasocorro.com.br/catarina-og.svg" },
     ],
   }),
   component: Index,
