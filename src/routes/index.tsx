@@ -374,7 +374,6 @@ function Index() {
               />
               <span>Abrir no Google Maps</span>
             </a>
-            </div>
           </div>
         </section>
       </main>
