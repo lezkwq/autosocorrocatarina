@@ -93,6 +93,7 @@ function WhatsAppLink({
   return (
     <a
       className={"whatsapp-link " + className}
+      aria-label={label}
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
@@ -296,27 +297,27 @@ function Index() {
           </div>
         </section>
 
-        <section id="servicos" className="services-section section page-container">
-          <div className="section-intro">
-            <p className="section-label">SERVIÇOS</p>
-            <h2>Como posso ajudar.</h2>
-            <p>Auto elétrica, socorro mecânico e guincho em Florianópolis.</p>
-          </div>
+        <section id="servicos" className="services-section section">
+          <div className="page-container">
+            <div className="section-intro">
+              <p className="section-label">SERVIÇOS</p>
+              <h2>Como posso ajudar.</h2>
+              <p>Auto elétrica, socorro mecânico e guincho em Florianópolis.</p>
+            </div>
 
-          <div className="services-list">
-            {services.map((service) => (
-              <article className="service-item" id={service.id} key={service.id}>
-                <div className="service-photo-placeholder" aria-hidden="true">
-                  <span>Foto de {service.title.toLowerCase()}</span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <WhatsAppLink
-                  message={service.message}
-                  label={"Falar sobre " + service.title.toLowerCase()}
-                />
-              </article>
-            ))}
+            <div className="services-list">
+              {services.map((service) => (
+                <article className="service-item" id={service.id} key={service.id}>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <WhatsAppLink
+                    message={service.message}
+                    label={"Falar sobre " + service.title.toLowerCase()}
+                    className="service-whatsapp"
+                  />
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -328,16 +329,31 @@ function Index() {
           </div>
           <div className="work-gallery">
             <figure className="work-card">
-              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de auto elétrica</span></div>
+              <img
+                className="work-photo"
+                src="/atendimento-auto-eletrica-01.jpg"
+                alt="Compartimento do motor de um carro durante atendimento de auto elétrica."
+                loading="lazy"
+              />
               <figcaption>Auto elétrica</figcaption>
             </figure>
             <figure className="work-card">
-              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de socorro mecânico</span></div>
-              <figcaption>Socorro mecânico</figcaption>
+              <img
+                className="work-photo"
+                src="/atendimento-auto-eletrica-02.jpg"
+                alt="Compartimento do motor e bateria de um carro."
+                loading="lazy"
+              />
+              <figcaption>Atendimento elétrico</figcaption>
             </figure>
             <figure className="work-card">
-              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de guincho</span></div>
-              <figcaption>Guincho</figcaption>
+              <img
+                className="work-photo"
+                src="/atendimento-guincho-caminhao.jpg"
+                alt="Atendimento em caminhão com a parte frontal aberta para inspeção."
+                loading="lazy"
+              />
+              <figcaption>Atendimento em caminhão</figcaption>
             </figure>
           </div>
         </section>
