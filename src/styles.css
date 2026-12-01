@@ -371,82 +371,20 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 9px;
 }
-.footer-contact-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+.footer-plain-link {
+  display: block;
   max-width: 100%;
-  color: #dbe3dc;
+  color: #f4f7f3;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.55;
   text-align: center;
+  text-decoration: none;
+  transition: color .18s ease;
 }
-.footer-contact-item > svg, .footer-contact-item > .whatsapp-mark {
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
-  color: #a7c7ae;
-}
-.footer-contact-item > span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-.footer-whatsapp-item > span {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.footer-contact-item strong {
-  color: #fff;
-  font-size: 15px;
-  font-weight: 650;
-}
-.footer-contact-item small {
-  color: #bdc8bf;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.footer-maps-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
-  color: #d7eadb;
-  font-size: 15px;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-color: rgba(215,234,219,.45);
-  text-underline-offset: 4px;
-}
-.footer-maps-link svg { width: 17px; height: 17px; }
-.footer-quote-link {
-  display: inline-flex;
-  min-height: 52px;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 2px;
-  padding: 0 22px;
-  border: 1px solid #8fbd9a;
-  border-radius: 4px;
-  color: #14251a;
-  background: #b9dfc2;
-  font-size: 15px;
-  font-weight: 700;
-  text-align: center;
-  transition: background .18s ease, transform .18s ease;
-}
-.footer-quote-link:hover { background: #d2eed8; transform: translateY(-1px); }
-.footer-quote-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.footer-plain-link:hover { color: #b9dfc2; }
 .footer-bottom {
   display: flex;
   flex-direction: column;

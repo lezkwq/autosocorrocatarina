@@ -434,44 +434,31 @@ function Index() {
             <h2>Contato</h2>
             <div className="footer-contact-list">
               <a
-                className="footer-contact-item footer-whatsapp-item"
+                className="footer-plain-link"
                 href={whatsappLink(messages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <WhatsAppMark />
-                <span>
-                  <strong>WhatsApp:</strong>
-                  <small>{company.phone}</small>
-                </span>
+                WhatsApp: {company.phone}
               </a>
-
-              <div className="footer-contact-item footer-address">
-                <MapPin aria-hidden="true" />
-                <span>
-                  <strong>Endereço</strong>
-                  <small>{company.address}</small>
-                  <a
-                    className="footer-maps-link"
-                    href={company.maps}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MapPin aria-hidden="true" />
-                    Abrir no Google Maps
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </span>
-              </div>
-
+              <a className="footer-plain-link" href="#localizacao">
+                {company.address}
+              </a>
               <a
-                className="footer-quote-link"
+                className="footer-plain-link"
+                href={company.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir no Google Maps
+              </a>
+              <a
+                className="footer-plain-link"
                 href={whatsappLink(messages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Pedir atendimento pelo WhatsApp</span>
-                <WhatsAppMark />
+                Solicitar atendimento pelo WhatsApp
               </a>
             </div>
           </div>
