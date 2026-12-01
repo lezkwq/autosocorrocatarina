@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Phone } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { company, messages, whatsappLink } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
@@ -22,8 +22,6 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "/catarina-hero-desktop.jpg" },
-      { name: "twitter:image", content: "/catarina-hero-desktop.jpg" },
     ],
   }),
   component: Index,
@@ -34,21 +32,21 @@ const services = [
     id: "auto-eletrica",
     title: "Auto elétrica",
     description:
-      "Está com um problema na parte elétrica do carro? Conte o que está acontecendo e consulte o atendimento.",
+      "Carro não pega, luz do painel acendendo sem explicação, bateria descarregando toda hora? Isso é comigo. Me conta os sintomas que eu já adianto o que pode ser.",
     message: messages.electrical,
   },
   {
     id: "socorro-mecanico",
     title: "Socorro mecânico",
     description:
-      "O carro apresentou um problema? Explique a situação e diga onde você está para conversar sobre o atendimento.",
+      "Quebrou no meio do caminho, barulho estranho, motor não responde? Me diz onde você está que eu vejo o que dá pra resolver ainda na rua.",
     message: messages.mechanical,
   },
   {
     id: "guincho",
     title: "Guincho",
     description:
-      "Precisa transportar o carro? Informe onde ele está e para onde precisa ir para consultar as condições.",
+      "Se não dá pra sair do lugar, eu levo o carro até onde precisar. Me passa a origem e o destino que eu te falo as condições.",
     message: messages.towing,
   },
 ];
@@ -62,25 +60,6 @@ function WhatsAppMark({ className = "" }: { className?: string }) {
       fill="currentColor"
     >
       <path d="M11.665 9.588c-.2-.1-1.177-.578-1.36-.644-.182-.067-.315-.1-.448.1-.132.197-.514.643-.63.775-.116.132-.232.148-.43.05-.2-.1-.842-.31-1.602-.984-.592-.525-.99-1.174-1.107-1.373-.116-.198-.013-.305.087-.404.09-.09.2-.232.3-.348.098-.116.13-.198.198-.33.066-.133.033-.248-.017-.348-.05-.1-.448-1.074-.614-1.47-.16-.387-.325-.334-.448-.34-.115-.006-.248-.007-.38-.007-.134 0-.35.05-.532.247-.182.2-.696.678-.696 1.653s.713 1.917.812 2.05c.1.132 1.404 2.133 3.4 2.99.476.205.846.327 1.136.418.476.15.91.13 1.253.08.383-.058 1.178-.48 1.344-.943.167-.463.167-.86.117-.943-.05-.083-.182-.133-.382-.232m-3.632 4.935H8.03c-1.187 0-2.353-.318-3.37-.918l-.24-.143-2.507.654.67-2.43-.16-.25c-.662-1.05-1.012-2.263-1.01-3.508 0-3.633 2.97-6.59 6.623-6.59 1.77.002 3.43.688 4.68 1.934 1.252 1.245 1.94 2.9 1.94 4.662-.003 3.633-2.973 6.59-6.623 6.59m5.636-12.2C12.164.828 10.164.002 8.032 0 3.643 0 .07 3.556.067 7.928c0 1.397.366 2.76 1.063 3.964L0 16l4.223-1.102c1.164.63 2.474.964 3.807.965h.004c4.39 0 7.964-3.557 7.966-7.93 0-2.117-.827-4.11-2.33-5.608" />
-    </svg>
-  );
-}
-
-function ArrowMark({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      viewBox="0 0 20 20"
-      fill="none"
-    >
-      <path
-        d="M4.25 10h11.5m-5-5 5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
@@ -138,21 +117,28 @@ function ArrowPill({
       rel={isExternal ? "noopener noreferrer" : undefined}
     >
       <span>{label}</span>
-      <span className="arrow-pill-icon">
-        <ArrowMark />
-      </span>
     </a>
   );
 }
 
 function Index() {
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showFloatingWhatsApp, setShowFloatingWhatsApp] = useState(false);
 
   useEffect(() => {
-    const updateHeader = () => setHasScrolled(window.scrollY > 24);
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
+    const updateScrollState = () => {
+      setHasScrolled(window.scrollY > 24);
+      const hero = document.getElementById("inicio");
+      setShowFloatingWhatsApp(Boolean(hero && hero.getBoundingClientRect().bottom <= 0));
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
   }, []);
 
   return (
@@ -179,20 +165,30 @@ function Index() {
             href={whatsappLink(messages.general)}
             label="Pedir atendimento"
           />
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
+        {menuOpen && (
+          <nav id="mobile-nav" className="mobile-menu-panel" aria-label="Menu de navegação">
+            <a href="#inicio" onClick={() => setMenuOpen(false)}>Início</a>
+            <a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre</a>
+            <a href="#servicos" onClick={() => setMenuOpen(false)}>Serviços</a>
+            <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+          </nav>
+        )}
       </header>
 
       <main id="conteudo">
         <section id="inicio" className="hero">
-          <picture className="hero-picture">
-            <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" />
-            <img
-              src="/catarina-hero-desktop.jpg"
-              alt="Mecânico verifica um carro com o capô aberto em uma oficina."
-              className="hero-image"
-              fetchPriority="high"
-            />
-          </picture>
+          <div className="hero-image-placeholder" aria-hidden="true" />
           <div className="hero-shade" aria-hidden="true" />
 
           <div className="page-container hero-content">
@@ -201,17 +197,17 @@ function Index() {
                 AUTO ELÉTRICA <span>·</span> SOCORRO MECÂNICO <span>·</span> GUINCHO
               </p>
               <h1>
-                Seu carro merece
-                <br />a atenção que precisa.
+                Carro quebrou?
+                <br />Chama que eu vou até você.
               </h1>
               <p className="hero-copy">
-                Auto elétrica, socorro mecânico e guincho. Conte o que aconteceu e fale com a Catarina.
+                Sou o Cunha, cuido de auto elétrica, socorro mecânico e guincho aqui em Florianópolis. Me manda uma mensagem contando o que aconteceu que eu já te retorno.
               </p>
               <div className="hero-actions">
                 <ArrowPill
                   className="hero-pill hero-pill-light"
                   href={whatsappLink(messages.general)}
-                  label="Pedir atendimento"
+                  label="Chamar no WhatsApp"
                 />
                 <ArrowPill
                   className="hero-pill hero-pill-outline"
@@ -250,9 +246,9 @@ function Index() {
               <p className="about-label">SOBRE A CATARINA</p>
               <span>AUTO ELÉTRICA · SOCORRO · GUINCHO</span>
             </div>
-            <h2>Orgulho em ajudar você a seguir caminho.</h2>
+            <h2>Trabalho que você pode conferir, não só prometer.</h2>
             <p className="about-copy">
-              A Catarina reúne atendimento em auto elétrica, socorro mecânico e guincho. Conte o que aconteceu e onde o veículo está para conversar sobre as possibilidades de atendimento.
+              A Catarina atende auto elétrica, socorro mecânico e guincho em Florianópolis. Nada de oficina escondida ou diagnóstico por telefone sem ver o carro. Me conta o problema, me diz onde você está, e eu te falo certinho o que dá pra fazer.
             </p>
           </div>
         </section>
@@ -260,12 +256,9 @@ function Index() {
         <section id="quem-somos" className="owner-section">
           <div className="page-container owner-grid">
             <div className="owner-photo-wrap">
-              <img
-                src="/catarina-responsavel.webp"
-                alt="Responsável pela Auto Elétrica Catarina na oficina."
-                className="owner-photo"
-                loading="lazy"
-              />
+              <div className="owner-photo-placeholder" aria-hidden="true">
+                <span>Foto do Cunha</span>
+              </div>
               <div className="owner-photo-caption">
                 <span>POR TRÁS DA CATARINA</span>
                 <strong>Quem faz o atendimento acontecer</strong>
@@ -274,14 +267,14 @@ function Index() {
 
             <div className="owner-copy">
               <p className="section-label">QUEM ESTÁ POR TRÁS</p>
-              <h2>Um rosto por trás do atendimento.</h2>
+              <h2>O telefone toca e quem atende sou eu mesmo.</h2>
               <p>
-                Esta é a pessoa por trás da Catarina. Ao entrar em contato, você pode explicar o que aconteceu, compartilhar a localização do veículo e conversar sobre as possibilidades de atendimento.
+                Sem central de atendimento, sem robô. Quando você manda mensagem, fala comigo direto. Me conta o que aconteceu, me manda a localização se puder, e a gente já vê o que dá pra fazer.
               </p>
               <ArrowPill
                 className="owner-action"
                 href={whatsappLink(messages.general)}
-                label="Fale com a Catarina"
+                label="Falar agora no WhatsApp"
               />
             </div>
           </div>
@@ -289,14 +282,17 @@ function Index() {
 
         <section id="servicos" className="services-section section page-container">
           <div className="section-intro">
-            <p className="section-label">COMO A CATARINA PODE AJUDAR</p>
-            <h2>Conte o que aconteceu.</h2>
-            <p>Veja qual serviço combina com a sua necessidade e chame para conversar.</p>
+            <p className="section-label">SERVIÇOS</p>
+            <h2>Como posso ajudar.</h2>
+            <p>Auto elétrica, socorro mecânico e guincho em Florianópolis.</p>
           </div>
 
           <div className="services-list">
             {services.map((service) => (
               <article className="service-item" id={service.id} key={service.id}>
+                <div className="service-photo-placeholder" aria-hidden="true">
+                  <span>Foto de {service.title.toLowerCase()}</span>
+                </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <WhatsAppLink
@@ -308,14 +304,36 @@ function Index() {
           </div>
         </section>
 
+        <section id="trabalho" className="work-section section page-container">
+          <div className="section-intro">
+            <p className="section-label">TRABALHO DE VERDADE</p>
+            <h2>Um pouco do que sai daqui.</h2>
+            <p>Fotos reais de atendimentos feitos pela Catarina, sem making of.</p>
+          </div>
+          <div className="work-gallery">
+            <figure className="work-card">
+              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de auto elétrica</span></div>
+              <figcaption>Auto elétrica</figcaption>
+            </figure>
+            <figure className="work-card">
+              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de socorro mecânico</span></div>
+              <figcaption>Socorro mecânico</figcaption>
+            </figure>
+            <figure className="work-card">
+              <div className="work-photo-placeholder" aria-hidden="true"><span>Foto de guincho</span></div>
+              <figcaption>Guincho</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section id="como-pedir" className="help-section">
           <div className="page-container help-inner">
             <div>
               <p className="section-label">NA HORA DE CHAMAR</p>
-              <h2>O que aconteceu e onde você está?</h2>
+              <h2>Me conta o que aconteceu e onde você está.</h2>
             </div>
             <p className="help-copy">
-              Conte o problema e sua localização pelo WhatsApp ou telefone. Se souber, diga também o modelo do carro. A Catarina conversa com você sobre o atendimento e as condições.
+              Me chama no WhatsApp e manda sua localização. Se puder, diga também o modelo do carro e o que aconteceu. Assim eu já consigo entender melhor como te ajudar.
             </p>
           </div>
         </section>
@@ -324,8 +342,8 @@ function Index() {
           <div className="page-container contact-inner">
             <div className="contact-heading">
               <p className="section-label">CONTATO DIRETO</p>
-              <h2>Fale com a Catarina.</h2>
-              <p>Explique o que você precisa e consulte o atendimento.</p>
+              <h2>Fale direto comigo.</h2>
+              <p>Me conta o que aconteceu e onde o carro está.</p>
             </div>
             <div className="contact-details">
               <a className="contact-number" href={company.telephone}>
@@ -338,18 +356,40 @@ function Index() {
                   <span>Ligar agora</span>
                 </a>
               </div>
-              <a
-                className="location-link"
-                href={company.maps}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver a localização no Google Maps
-              </a>
+            </div>
+            <p className="contact-address">{company.address}</p>
+            <a
+              className="contact-map"
+              href={company.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir o endereço da Auto Elétrica Catarina no Google Maps"
+            >
+              <iframe
+                title="Mapa da Auto Elétrica Catarina, Rua José Domingos Machado, Itajaí"
+                src="https://www.google.com/maps?q=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360&z=17&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                aria-hidden="true"
+              />
+              <span>Abrir no Google Maps</span>
+            </a>
             </div>
           </div>
         </section>
       </main>
+
+      {showFloatingWhatsApp && (
+        <a
+          className="floating-whatsapp"
+          href={whatsappLink(messages.general)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chamar o Cunha no WhatsApp"
+        >
+          <WhatsAppMark />
+        </a>
+      )}
 
       <footer className="site-footer">
         <div className="page-container footer-inner">

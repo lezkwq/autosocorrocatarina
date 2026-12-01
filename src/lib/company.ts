@@ -2,7 +2,8 @@ export const company = {
   name: "Auto Elétrica Catarina Socorro Mecânico e Guincho",
   phone: "(47) 99952 4441",
   telephone: "tel:+5547999524441",
-  maps: "https://www.google.com/maps/search/?api=1&query=Auto+El%C3%A9trica+Catarina+Socorro+Mec%C3%A2nico+e+Guincho",
+  address: "R. José Domingos Machado, 11, Cidade Nova, Itajaí, SC, 88308-360",
+  maps: "https://www.google.com/maps/search/?api=1&query=R.+Jos%C3%A9+Domingos+Machado,+11,+Cidade+Nova,+Itaja%C3%AD,+SC,+88308-360",
   rating: 5.0,
   reviewCount: 1,
 };
