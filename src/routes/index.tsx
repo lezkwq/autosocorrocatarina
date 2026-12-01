@@ -430,54 +430,22 @@ function Index() {
             </nav>
           </div>
 
-          <div className="footer-column">
-            <h2>Serviços</h2>
-            <nav className="footer-nav" aria-label="Serviços">
-              <a href="#auto-eletrica">Auto elétrica</a>
-              <a href="#socorro-mecanico">Socorro mecânico</a>
-              <a href="#guincho">Guincho</a>
-            </nav>
-          </div>
-
           <div className="footer-column footer-contact">
             <h2>Contato</h2>
             <div className="footer-contact-list">
               <a
-                className="footer-contact-item"
+                className="footer-contact-item footer-whatsapp-item"
                 href={whatsappLink(messages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppMark />
                 <span>
-                  <strong>WhatsApp</strong>
+                  <strong>WhatsApp:</strong>
                   <small>{company.phone}</small>
                 </span>
               </a>
 
-              <a className="footer-contact-item" href={company.telephone}>
-                <Phone aria-hidden="true" />
-                <span>
-                  <strong>Telefone</strong>
-                  <small>{company.phone}</small>
-                </span>
-              </a>
-
-              <a
-                className="footer-quote-link"
-                href={whatsappLink(messages.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Pedir atendimento pelo WhatsApp</span>
-                <WhatsAppMark />
-              </a>
-            </div>
-          </div>
-
-          <div className="footer-column footer-location">
-            <h2>Localização</h2>
-            <div className="footer-contact-list">
               <div className="footer-contact-item footer-address">
                 <MapPin aria-hidden="true" />
                 <span>
@@ -495,7 +463,26 @@ function Index() {
                   </a>
                 </span>
               </div>
+
+              <a
+                className="footer-quote-link"
+                href={whatsappLink(messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Pedir atendimento pelo WhatsApp</span>
+                <WhatsAppMark />
+              </a>
             </div>
+          </div>
+
+          <div className="footer-column">
+            <h2>Serviços</h2>
+            <nav className="footer-nav" aria-label="Serviços">
+              <a href="#auto-eletrica">Auto elétrica</a>
+              <a href="#socorro-mecanico">Socorro mecânico</a>
+              <a href="#guincho">Guincho</a>
+            </nav>
           </div>
         </div>
 

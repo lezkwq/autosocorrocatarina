@@ -330,9 +330,10 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   background: #111b14;
 }
 .footer-main {
-  display: grid;
-  grid-template-columns: .95fr .95fr 1.2fr 1.1fr;
-  gap: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 38px;
   padding-bottom: 58px;
 }
 .footer-column { min-width: 0; }
@@ -369,6 +370,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   color: #a7c7ae;
 }
 .footer-contact-item > span { display: grid; gap: 3px; }
+.footer-whatsapp-item > span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
 .footer-contact-item strong { color: #fff; font-size: 13px; font-weight: 650; }
 .footer-contact-item small { color: #bdc8bf; font-size: 13px; line-height: 1.55; }
 .footer-maps-link {
@@ -427,7 +429,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   .about-grid { grid-template-columns: 110px 1.1fr .9fr; gap: 28px; }
   .owner-grid { gap: 50px; }
   .contact-inner { gap: 42px; }
-  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 36px; }
+  .footer-main { gap: 34px; }
 }
 
 @media (max-width: 760px) {
@@ -526,7 +528,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   .footer-column h2 { margin-bottom: 17px; font-size: 15px; }
   .footer-nav { gap: 12px; }
   .footer-nav a { font-size: 13px; }
-  .footer-contact, .footer-location { grid-column: 1 / -1; }
+
   .footer-contact-list { gap: 18px; }
   .footer-contact-item { font-size: 13px; }
   .footer-contact-item small { font-size: 12px; }
