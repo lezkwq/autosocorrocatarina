@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, MapPin, Menu, Phone, X } from "lucide-react";
 import { company, messages, whatsappLink } from "@/lib/company";
 
 export const Route = createFileRoute("/")({
@@ -375,6 +375,7 @@ function Index() {
             </div>
             <p className="contact-address">{company.address}</p>
             <a
+              id="localizacao"
               className="contact-map"
               href={company.maps}
               target="_blank"
@@ -388,7 +389,7 @@ function Index() {
                 referrerPolicy="no-referrer-when-downgrade"
                 aria-hidden="true"
               />
-              <span>Abrir no Google Maps</span>
+              <span><MapPin aria-hidden="true" />Abrir no Google Maps<ArrowUpRight aria-hidden="true" /></span>
             </a>
           </div>
         </section>
@@ -407,13 +408,77 @@ function Index() {
       )}
 
       <footer className="site-footer">
-        <div className="page-container footer-inner">
-          <a href="#inicio" aria-label={company.name}>
-            <Wordmark />
-          </a>
-          <p>Auto elétrica, socorro mecânico e guincho.</p>
-          <a href={company.telephone}>{company.phone}</a>
-          <span>© {new Date().getFullYear()} Auto Elétrica Catarina</span>
+        <div className="page-container footer-main">
+          <div className="footer-column">
+            <h2>Links rápidos</h2>
+            <nav className="footer-nav" aria-label="Links rápidos">
+              <a href="#inicio">Início</a>
+              <a href="#sobre">Sobre</a>
+              <a href="#servicos">Serviços</a>
+              <a href="#trabalho">Trabalho de verdade</a>
+              <a href="#localizacao">Localização</a>
+            </nav>
+          </div>
+
+          <div className="footer-column">
+            <h2>Serviços</h2>
+            <nav className="footer-nav" aria-label="Serviços">
+              <a href="#auto-eletrica">Auto elétrica</a>
+              <a href="#socorro-mecanico">Socorro mecânico</a>
+              <a href="#guincho">Guincho</a>
+            </nav>
+          </div>
+
+          <div className="footer-column footer-contact">
+            <h2>Contato</h2>
+            <div className="footer-contact-list">
+              <a
+                className="footer-contact-item"
+                href={whatsappLink(messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppMark />
+                <span>
+                  <strong>WhatsApp</strong>
+                  <small>{company.phone}</small>
+                </span>
+              </a>
+
+              <div className="footer-contact-item footer-address">
+                <MapPin aria-hidden="true" />
+                <span>
+                  <strong>Endereço</strong>
+                  <small>{company.address}</small>
+                  <a
+                    className="footer-maps-link"
+                    href={company.maps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin aria-hidden="true" />
+                    Abrir no Google Maps
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </span>
+              </div>
+
+              <a
+                className="footer-quote-link"
+                href={whatsappLink(messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Solicitar orçamento pelo WhatsApp</span>
+                <WhatsAppMark />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="page-container footer-bottom">
+          <span>© {new Date().getFullYear()} Auto Elétrica Catarina. Todos os direitos reservados.</span>
+          <a href="#inicio">Voltar ao início <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </footer>
     </>
