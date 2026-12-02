@@ -7,19 +7,31 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     meta: [
-      { title: "Auto Elétrica Catarina | Socorro Mecânico e Guincho" },
+      { title: company.name + " em " + company.city + " | Socorro Mecânico e Guincho" },
       {
         name: "description",
         content:
-          "Auto elétrica, socorro mecânico e guincho. Fale com a Auto Elétrica Catarina pelo WhatsApp ou telefone.",
+          "Auto elétrica, socorro mecânico e guincho em " +
+          company.city +
+          ". Atendimento direto com " +
+          company.responsible +
+          ", responsável pela " +
+          company.name +
+          ".",
       },
       {
         property: "og:title",
-        content: "Auto Elétrica Catarina | Socorro Mecânico e Guincho",
+        content: company.name + " em " + company.city + " | Socorro Mecânico e Guincho",
       },
       {
         property: "og:description",
-        content: "Auto elétrica, socorro mecânico e guincho. Fale direto com a Catarina.",
+        content:
+          company.name +
+          " em " +
+          company.city +
+          ". Fale diretamente com " +
+          company.responsible +
+          " sobre auto elétrica, socorro mecânico e guincho.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -215,7 +227,7 @@ function Index() {
                 <br />Chama que eu vou até você.
               </h1>
               <p className="hero-copy">
-                Sou o Cunha, cuido de auto elétrica, socorro mecânico e guincho aqui em Florianópolis. Me manda uma mensagem contando o que aconteceu que eu já te retorno.
+                Sou {company.responsible}, responsável pela {company.name}. Atendo auto elétrica, socorro mecânico e guincho em {company.city}. Me conta o que aconteceu que eu te retorno.
               </p>
               <div className="hero-actions">
                 <ArrowPill
@@ -262,7 +274,7 @@ function Index() {
             </div>
             <h2>Trabalho que você pode conferir, não só prometer.</h2>
             <p className="about-copy">
-              A Catarina atende auto elétrica, socorro mecânico e guincho em Florianópolis. Nada de oficina escondida ou diagnóstico por telefone sem ver o carro. Me conta o problema, me diz onde você está, e eu te falo certinho o que dá pra fazer.
+              A {company.name} oferece serviços de auto elétrica, socorro mecânico e guincho em {company.city}. Nada de oficina escondida ou diagnóstico por telefone sem ver o carro. Me conta o problema, me diz onde você está, e eu te falo certinho o que dá pra fazer.
             </p>
           </div>
         </section>
@@ -272,21 +284,21 @@ function Index() {
             <div className="owner-photo-wrap">
               <img
                 src="/catarina-responsavel.webp"
-                alt="Responsável pela Auto Elétrica Catarina."
+                alt={company.responsible + ", responsável pela " + company.name + "."}
                 className="owner-photo"
                 loading="lazy"
               />
               <div className="owner-photo-caption">
-                <span>POR TRÁS DA CATARINA</span>
-                <strong>Quem faz o atendimento acontecer</strong>
+                <span>RESPONSÁVEL PELA CATARINA</span>
+                <strong>{company.responsible}</strong>
               </div>
             </div>
 
             <div className="owner-copy">
               <p className="section-label">QUEM ESTÁ POR TRÁS</p>
-              <h2>O telefone toca e quem atende sou eu mesmo.</h2>
+              <h2>Quem está por trás da Catarina é {company.responsible}.</h2>
               <p>
-                Sem central de atendimento, sem robô. Quando você manda mensagem, fala comigo direto. Me conta o que aconteceu, me manda a localização se puder, e a gente já vê o que dá pra fazer.
+                A Catarina é a empresa, e eu acompanho o atendimento pessoalmente. Quando você manda mensagem, fala comigo direto. Me conta o que aconteceu, me manda a localização se puder, e a gente vê o que dá pra fazer.
               </p>
               <ArrowPill
                 className="owner-action"
@@ -302,7 +314,7 @@ function Index() {
             <div className="section-intro">
               <p className="section-label">SERVIÇOS</p>
               <h2>Como posso ajudar.</h2>
-              <p>Auto elétrica, socorro mecânico e guincho em Florianópolis.</p>
+              <p>Auto elétrica, socorro mecânico e guincho em {company.city}.</p>
             </div>
 
             <div className="services-list">
@@ -399,7 +411,7 @@ function Index() {
             <div id="localizacao" className="contact-map-wrap">
               <iframe
                 className="contact-map"
-                title="Localização da Auto Elétrica Catarina na Rua José Domingos Machado, em Itajaí"
+                title={"Localização da " + company.name + " na Rua José Domingos Machado, em " + company.city}
                 src={company.mapsEmbed}
                 width="100%"
                 height="400"
@@ -427,7 +439,7 @@ function Index() {
           href={whatsappLink(messages.general)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chamar o Cunha no WhatsApp"
+          aria-label={"Chamar " + company.responsible + " no WhatsApp"}
         >
           <WhatsAppMark />
         </a>
@@ -490,7 +502,7 @@ function Index() {
         </div>
 
         <div className="page-container footer-bottom">
-          <span>© {new Date().getFullYear()} Auto Elétrica Catarina. Todos os direitos reservados.</span>
+          <span>© {new Date().getFullYear()} {company.name}. Todos os direitos reservados.</span>
           <a href="#inicio">Voltar ao início <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </footer>

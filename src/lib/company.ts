@@ -1,5 +1,7 @@
 export const company = {
-  name: "Auto Elétrica Catarina Socorro Mecânico e Guincho",
+  name: "Auto Elétrica Catarina",
+  responsible: "Paulo Cunha",
+  city: "Itajaí",
   phone: "(47) 99952 4441",
   telephone: "tel:+5547999524441",
   address: "R. José Domingos Machado, 11, Cidade Nova, Itajaí, SC, 88308-360",

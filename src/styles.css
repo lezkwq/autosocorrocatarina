@@ -227,10 +227,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
 .owner-photo {
   display: block;
   width: 100%;
-  min-height: 500px;
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
 }
 .owner-photo-placeholder span, .service-photo-placeholder span, .work-photo-placeholder span {
   padding: 8px 12px;
@@ -369,9 +366,7 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
 .work-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 11;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
 }
 .work-card figcaption { padding: 17px 20px 19px; color: var(--foreground); font-family: "Space Grotesk", sans-serif; font-size: 17px; font-weight: 600; }
 
@@ -525,7 +520,6 @@ h2 { font-size: clamp(38px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.0
   .owner-section { padding-block: 64px; }
   .owner-grid { grid-template-columns: 1fr; gap: 35px; }
   .owner-photo-wrap { border-radius: 4px; }
-  .owner-photo { min-height: 320px; }
   .owner-photo-caption { right: 12px; bottom: 12px; left: 12px; min-height: 62px; padding: 10px 13px; }
   .owner-copy .section-label { margin-bottom: 15px; }
   .owner-copy h2 { max-width: 540px; font-size: clamp(38px, 10vw, 48px); }

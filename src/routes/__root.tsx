@@ -11,7 +11,18 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { company } from "../lib/company";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const siteTitle = company.name + " em " + company.city + " | Socorro Mecânico e Guincho";
+const siteDescription =
+  "Auto elétrica, socorro mecânico e guincho em " +
+  company.city +
+  ". Atendimento direto com " +
+  company.responsible +
+  ", responsável pela " +
+  company.name +
+  ".";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +92,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Auto Elétrica Catarina | Socorro Mecânico e Guincho" },
-      { name: "description", content: "Auto Elétrica Catarina, socorro mecânico e guincho. Consulte atendimento pelo WhatsApp ou telefone." },
-      { name: "author", content: "Auto Elétrica Catarina" },
-      { property: "og:title", content: "Auto Elétrica Catarina | Socorro Mecânico e Guincho" },
-      { property: "og:description", content: "Auto elétrica, socorro mecânico e guincho. Fale diretamente com a Catarina." },
+      { title: siteTitle },
+      { name: "description", content: siteDescription },
+      { name: "author", content: company.responsible + " | " + company.name },
+      { property: "og:title", content: siteTitle },
+      { property: "og:description", content: siteDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

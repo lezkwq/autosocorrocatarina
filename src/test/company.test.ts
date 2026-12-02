@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { company, messages, whatsappLink } from "@/lib/company";
 
 describe("Confirmed company contact rules", () => {
+  it("identifies the company, the responsible person and the service city", () => {
+    expect(company.name).toBe("Auto Elétrica Catarina");
+    expect(company.responsible).toBe("Paulo Cunha");
+    expect(company.city).toBe("Itajaí");
+    expect(company.address).toContain("Itajaí, SC");
+  });
   it("uses the confirmed telephone number", () => {
     expect(company.telephone).toBe("tel:+5547999524441");
     expect(company.phone).toBe("(47) 99952 4441");
