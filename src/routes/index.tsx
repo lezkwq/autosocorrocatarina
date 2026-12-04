@@ -223,11 +223,12 @@ function Index() {
                 AUTO ELÉTRICA <span>·</span> SOCORRO MECÂNICO <span>·</span> GUINCHO
               </p>
               <h1>
-                Carro quebrou?
-                <br />Chama que eu vou até você.
+                Auto elétrica
+                <br />em {company.city}.
               </h1>
               <p className="hero-copy">
-                Sou {company.responsible}, responsável pela {company.name}. Atendo auto elétrica, socorro mecânico e guincho em {company.city}. Me conta o que aconteceu que eu te retorno.
+                A {company.name} faz auto elétrica, socorro mecânico e guincho em {company.city}.
+                Você fala direto comigo, {company.responsible}.
               </p>
               <div className="hero-actions">
                 <ArrowPill
@@ -376,11 +377,28 @@ function Index() {
           <div className="page-container help-inner">
             <div>
               <p className="section-label">NA HORA DE CHAMAR</p>
-              <h2>Me conta o que aconteceu e onde você está.</h2>
+              <h2>Como pedir socorro mecânico.</h2>
             </div>
             <p className="help-copy">
               Me chama no WhatsApp e manda sua localização. Se puder, diga também o modelo do carro e o que aconteceu. Assim eu já consigo entender melhor como te ajudar.
             </p>
+          </div>
+          <div className="page-container">
+            <div className="help-faq">
+              <h3>Perguntas frequentes</h3>
+              <details>
+                <summary>O que fazer se o carro não liga?</summary>
+                <p>Me conta o que acontece quando você tenta dar partida e se alguma luz acende no painel. Manda também sua localização.</p>
+              </details>
+              <details>
+                <summary>Quando chamar socorro mecânico ou guincho?</summary>
+                <p>Me diz onde o carro parou e o que aconteceu. Assim eu posso avaliar se dá para resolver no local ou se precisa levar o carro de guincho.</p>
+              </details>
+              <details>
+                <summary>Quanto custa um guincho em Itajaí?</summary>
+                <p>Me passa o endereço de onde o carro está e para onde ele precisa ir. Com esses dados eu te informo as condições do guincho.</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -427,7 +445,7 @@ function Index() {
                 rel="noopener noreferrer"
               >
                 <MapPin aria-hidden="true" />
-                <span>Abrir no Google Maps</span>
+                <span>Como chegar</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -480,7 +498,7 @@ function Index() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Abrir no Google Maps
+                Como chegar
               </a>
               <a
                 className="footer-plain-link"
