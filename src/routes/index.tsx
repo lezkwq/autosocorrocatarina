@@ -283,9 +283,11 @@ function Index() {
           <div className="page-container owner-grid">
             <div className="owner-photo-wrap">
               <img
-                src="/catarina-responsavel.webp"
+                src="/catarina-responsavel.png"
                 alt={company.responsible + ", responsável pela " + company.name + "."}
                 className="owner-photo"
+                width={896}
+                height={1200}
                 loading="lazy"
               />
               <div className="owner-photo-caption">
