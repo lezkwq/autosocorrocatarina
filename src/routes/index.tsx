@@ -3,47 +3,6 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, MapPin, Menu, Phone, X } from "lucide-react";
 import { company, messages, whatsappLink } from "@/lib/company";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
-    meta: [
-      { title: company.name + " em " + company.city + " | Socorro Mecânico e Guincho" },
-      {
-        name: "description",
-        content:
-          "Auto elétrica, socorro mecânico e guincho em " +
-          company.city +
-          ". Atendimento direto com " +
-          company.responsible +
-          ", responsável pela " +
-          company.name +
-          ".",
-      },
-      {
-        property: "og:title",
-        content: company.name + " em " + company.city + " | Socorro Mecânico e Guincho",
-      },
-      {
-        property: "og:description",
-        content:
-          company.name +
-          " em " +
-          company.city +
-          ". Fale diretamente com " +
-          company.responsible +
-          " sobre auto elétrica, socorro mecânico e guincho.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "/catarina-og.svg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:image", content: "/catarina-og.svg" },
-    ],
-  }),
-  component: Index,
-});
-
 const services = [
   {
     id: "auto-eletrica",
@@ -67,6 +26,72 @@ const services = [
     message: messages.towing,
   },
 ];
+
+const siteUrl = "https://www.autosocorrocatarina.com.br/";
+const siteTitle = `Auto elétrica em ${company.city} | ${company.name}`;
+const description = `Auto elétrica em ${company.city}, socorro mecânico e guincho. Fale direto com ${company.responsible}, da ${company.name}.`;
+const socialImage = `${siteUrl}catarina-og.jpg`;
+const socialImageAlt = "Caminhão azul com a parte frontal aberta ao lado de um carro de apoio.";
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "@id": `${siteUrl}#negocio`,
+  name: company.name,
+  description,
+  url: siteUrl,
+  image: [socialImage],
+  logo: `${siteUrl}apple-touch-icon.png`,
+  telephone: company.telephone.slice("tel:".length),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${company.street}, ${company.neighborhood}`,
+    addressLocality: company.city,
+    addressRegion: company.region,
+    postalCode: company.postalCode,
+    addressCountry: "BR",
+  },
+  hasMap: company.maps,
+  areaServed: company.city,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços",
+    itemListElement: services.map(({ id, title }) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: title, url: `${siteUrl}#${id}` },
+    })),
+  },
+};
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    links: [{ rel: "canonical", href: siteUrl }],
+    meta: [
+      { title: siteTitle },
+      { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "theme-color", content: "#285e3e" },
+      { property: "og:title", content: siteTitle },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl },
+      { property: "og:site_name", content: company.name },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: socialImage },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: socialImageAlt },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: siteTitle },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: socialImage },
+      { name: "twitter:image:alt", content: socialImageAlt },
+      { "script:ld+json": localBusiness },
+    ],
+  }),
+  component: Index,
+});
 
 function WhatsAppMark({ className = "" }: { className?: string }) {
   return (
@@ -207,11 +232,13 @@ function Index() {
       <main id="conteudo">
         <section id="inicio" className="hero">
           <picture className="hero-picture">
-            <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" />
+            <source media="(max-width: 760px)" srcSet="/catarina-hero-mobile.jpg" width={941} height={1672} />
             <img
               src="/catarina-hero-desktop.jpg"
-              alt="Atendimento automotivo da Auto Elétrica Catarina."
+              alt=""
               className="hero-image"
+              width={1672}
+              height={941}
               fetchPriority="high"
             />
           </picture>
@@ -283,14 +310,17 @@ function Index() {
         <section id="quem-somos" className="owner-section">
           <div className="page-container owner-grid">
             <div className="owner-photo-wrap">
-              <img
-                src="/catarina-responsavel.png"
-                alt={company.responsible + ", responsável pela " + company.name + "."}
-                className="owner-photo"
-                width={896}
-                height={1200}
-                loading="lazy"
-              />
+              <picture>
+                <source srcSet="/paulo-cunha-retrato.webp" type="image/webp" />
+                <img
+                  src="/catarina-responsavel.png"
+                  alt={company.responsible + ", responsável pela " + company.name + "."}
+                  className="owner-photo"
+                  width={896}
+                  height={1200}
+                  loading="lazy"
+                />
+              </picture>
               <div className="owner-photo-caption">
                 <span>RESPONSÁVEL PELA CATARINA</span>
                 <strong>{company.responsible}</strong>
@@ -348,6 +378,8 @@ function Index() {
                 className="work-photo"
                 src="/atendimento-auto-eletrica-01.jpg"
                 alt="Compartimento do motor de um carro durante atendimento de auto elétrica."
+                width={1672}
+                height={941}
                 loading="lazy"
               />
               <figcaption>Auto elétrica</figcaption>
@@ -357,6 +389,8 @@ function Index() {
                 className="work-photo"
                 src="/atendimento-auto-eletrica-02.jpg"
                 alt="Compartimento do motor e bateria de um carro."
+                width={1674}
+                height={940}
                 loading="lazy"
               />
               <figcaption>Atendimento elétrico</figcaption>
@@ -366,6 +400,8 @@ function Index() {
                 className="work-photo"
                 src="/atendimento-guincho-caminhao.jpg"
                 alt="Atendimento em caminhão com a parte frontal aberta para inspeção."
+                width={1674}
+                height={940}
                 loading="lazy"
               />
               <figcaption>Atendimento em caminhão</figcaption>
@@ -422,10 +458,10 @@ function Index() {
                   </a>
                 </div>
               </div>
-              <p className="contact-address">
+              <address className="contact-address not-italic">
                 <MapPin aria-hidden="true" />
                 <span>{company.address}</span>
-              </p>
+              </address>
             </div>
 
             <div id="localizacao" className="contact-map-wrap">
@@ -480,7 +516,7 @@ function Index() {
 
           <div className="footer-column footer-contact">
             <h2>Contato</h2>
-            <div className="footer-contact-list">
+            <address className="footer-contact-list not-italic">
               <a
                 className="footer-plain-link"
                 href={whatsappLink(messages.general)}
@@ -508,7 +544,7 @@ function Index() {
               >
                 Solicitar atendimento pelo WhatsApp
               </a>
-            </div>
+            </address>
           </div>
 
           <div className="footer-column">

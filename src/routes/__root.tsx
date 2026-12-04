@@ -14,35 +14,22 @@ import appCss from "../styles.css?url";
 import { company } from "../lib/company";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-const siteTitle = company.name + " em " + company.city + " | Socorro Mecânico e Guincho";
-const siteDescription =
-  "Auto elétrica, socorro mecânico e guincho em " +
-  company.city +
-  ". Atendimento direto com " +
-  company.responsible +
-  ", responsável pela " +
-  company.name +
-  ".";
-
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <main className="grid min-h-screen place-items-center bg-secondary py-16">
+      <div className="page-container max-w-xl text-center">
+        <p className="section-label">ERRO 404</p>
+        <div className="grid gap-4">
+          <h1 className="text-4xl text-foreground">Não encontrei essa página.</h1>
+          <p className="text-base text-muted-foreground">
+            Volte ao início para ver os serviços ou falar comigo.
+          </p>
         </div>
+        <Link to="/" className="arrow-pill owner-action">
+          Voltar à página inicial
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -86,27 +73,43 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: siteTitle },
-      { name: "description", content: siteDescription },
+      { title: "Página não encontrada | " + company.name },
+      {
+        name: "description",
+        content: `Volte à página inicial da ${company.name} para ver os serviços e os canais de atendimento.`,
+      },
+      { name: "robots", content: "noindex, follow" },
       { name: "author", content: company.responsible + " | " + company.name },
-      { property: "og:title", content: siteTitle },
-      { property: "og:description", content: siteDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Latin WOFF2 files from the Google Fonts stylesheet in styles.css.
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
