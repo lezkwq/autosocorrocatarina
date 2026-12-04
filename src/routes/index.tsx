@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, MapPin, Menu, Phone, X } from "lucide-react";
+import { analyticsScripts, trackContactClick } from "@/lib/analytics";
 import { company, messages, whatsappLink } from "@/lib/company";
 
 const services = [
@@ -66,6 +67,7 @@ const localBusiness = {
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: siteUrl }],
+    scripts: import.meta.env.PROD ? analyticsScripts : [],
     meta: [
       { title: siteTitle },
       { name: "description", content: description },
@@ -168,6 +170,11 @@ function Index() {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showFloatingWhatsApp, setShowFloatingWhatsApp] = useState(false);
+
+  useEffect(() => {
+    document.addEventListener("click", trackContactClick);
+    return () => document.removeEventListener("click", trackContactClick);
+  }, []);
 
   useEffect(() => {
     const updateScrollState = () => {
